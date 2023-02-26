@@ -18,8 +18,8 @@ Please find the schematic overview of the final spring based architecture we dev
 In a real world scenario, the "Pole" will be a physical entity which will be running a sensor whose job would be to toggle between the different valid signal states (Red, Green, Yellow). Additionally, this sensor would have an up-link to the global or a virtual sub-network to communicate with the different micro-services. However, for the purpose of this project we will consider the "Pole" or "Sensor" to be an abstract concept/an API gateway/endpoint.
 
 There are 3 key micro-services running in parallel according to our application topology, these are:
-* The Sensor Data Receiver - This service validates the sensor data by checking for any anomaly in the generated state and passes the value over to an Apache Kafka topic if it is deemed valid. Otherwise it logs an error in a error-logging database.
-* The Sensor Data Controller - The purpose of this service is to update the latest states of the sensors to a database and allow access/update to the data to any visual UI layer via its endpoints. 
-* The Error Reporting Service - This service accesses the error logging database and allows sending mails to proper broker to fix the sensor/application, depending on the type of error captured.
+* [The Sensor Data Receiver](https://github.com/RikuAlter/Spring-boot-traffic-sensor-control-service/wiki/Sensor-Data-Receiver) - This service validates the sensor data by checking for any anomaly in the generated state and passes the value over to an Apache Kafka topic if it is deemed valid. Otherwise it logs an error in a error-logging database.
+* [The Sensor Data Controller](https://github.com/RikuAlter/Spring-boot-traffic-sensor-control-service/wiki/Sensor-Data-Controller) - The purpose of this service is to update the latest states of the sensors to a database and allow access/update to the data to any visual UI layer via its endpoints. 
+* [The Error Reporting Service](https://github.com/RikuAlter/Spring-boot-traffic-sensor-control-service/wiki/Error-Reporting-Service) - This service accesses the error logging database and allows sending mails to proper broker to fix the sensor/application, depending on the type of error captured.
 
 
