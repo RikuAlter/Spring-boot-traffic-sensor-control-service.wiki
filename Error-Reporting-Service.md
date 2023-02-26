@@ -5,7 +5,7 @@ The Sensor Data Receiver(referred to as SDR from here on) in our architecture re
 
 # Connection with other services
 The SDR service has 3 connection points:
-* Post Mapping URI : This is the URI availed by SDR to receive data from traffic pole sensors. (Note: This endpoint can also be tapped into using Postman for manually testing the service)
+* REST API Endpoint: This is a API endpoint availed by SDR to receive data from traffic pole sensors. (Note: This uri can also be tapped into using Postman for manually testing the service)
 * Database connection : As already mentioned, SDR service is responsible for logging errors in the sensor data/kafka services into a database. As such, a database connection is necessary.
 * Kafka connection : SDR makes use of a Kafka producer in order to send data over to the Sensor Data Controller.
 
