@@ -1,37 +1,42 @@
 # Purpose
-The Sensor Data Receiver(referred to as SDR from here on) in our architecture receives a payload from a physical/virtual traffic pole sensor. This data is then validated by the service and passed over to Apache Kafka under a proper topic in case of successful validation. In case, the data is faulty or if Kafka Services are unreachable, then the data is logged into a error logging database.
+The Sensor Data Controller (referred to as SDC) is responsible for retrieving messages from the Kafka topic (traffic-sensor-topic) created in the Apache Kafka broker, via a Kafka Listener and updating the messages into the sensor database. It also provides endpoints to any visual UI layer so that they can request the real-time sensor data stored in the database.
 
 # Schematic Overview
 
 # Connection with other services
-The SDR service has 3 connection points:
-* Post Mapping URI : This is the URI availed by SDR to receive data from traffic pole sensors. (Note: This endpoint can also be tapped into using Postman for manually testing the service)
-* Database connection : As already mentioned, SDR service is responsible for logging errors in the sensor data/kafka services into a database. As such, a database connection is necessary.
-* Kafka connection : SDR makes use of a Kafka producer in order to send data over to the Sensor Data Controller.
+The SDC is at the heart of our distributed Traffic Control Service as it responsible for managing connections with both the Visual UI layer and the sensor database. The SDC has a total of 4 connection points with other services:
+* REST API Connection to Visual UI: SDC exposes a few endpoints to be accessed by any Visual UI layer (or Postman) to view data pertaining to all/single sensor(s) that is stored in the sensor database. It also allows the update of data for any particular sensor.
+* REST API Connection to Physical/Visual Sensor: SDC makes use of an API endpoint exposed by the physical/virtual sensor to update their data in real time.
+* Kafka Connection: SDC uses a Kafka listener to receive sensor data from all sensor objects and updates them to the sensor database.
+* Database Connection: SDC maintains the live state of the sensors in a sensor database hosted in a PostgreSQL server.
 
 # Working Principle
-At the core of the SDR service is a Kafka Producer. Whenever SDR receives data from a traffic sensor/API call, it will initially invoke a validation service. This service validates the data based on the status received from the sensor. If the status is contained in the acceptable sensor states ("Red", "Green", "Yellow") then the Kafka Producer is invoked. In case of invalid sates a error is logged in the error database with the following fields:
-1. Sensor ID (_Primary Key_)
-2. Sensor Location
-3. Timestamp of when the error was logged (_Primary Key_)
-4. Reason (Either _Invalid sensor state_ in case of invalid sensor state, or _Apache Kafka Error_ in cases when Kafka is unavailable)
+SDC implements a Kafka listener which retrieves the live sensor data placed in a topic in Apache Kafka server by the Sensor Data Receiver service. The sensor data is retrieved from Kafka and de-serialized to form an entity of type "Sensor". This entity is based on the "Sensor" table available in the database. The attributes/columns of the sensor table are:
+1. Id
+2. Status
+3. Direction
+4. Location
+Once the Kafka message is wrapped into the Sensor entity, SDC then moves this entity entry into the database. SDC exposes a few endpoints to the Visual UI layer. Using these endpoints one might choose to:
+1. View all the live sensor details
+2. View current details against a particular sensor
+3. Update the state of a sensor
 
-For valid sensor data, the producer then tries to update the data into Apache Kafka. However, as mentioned above, if Kafka is unavailable then a proper error is logged.
+In case one might update the state of a sensor, SDC sends a payload over to the virtual/physical sensor's endpoint to perform immediate update of its state and then it updates the state accordingly in the sensor database.
 
 # Layers
-The SDR service is composed of 3 main layers:
+The SDC service is composed of 3 main layers:
 1. REST Controller Layer
-2. Kafka Producer Layer
+2. Kafka Consumer Layer
 3. DAO Layer
 
 ## REST Controller Layer
 It consists of 3 HTTP request mappings:
-* GET - /errorlog : This mapping is used to get all the errors logged currently in the error logging DB.
-* GET - /errorlog/{id} : This mapping is used to get all the errors logged against a particular sensor.
-* POST - /invoke-producer : This mapping is the implementation of the working principle of SDR. It invokes the method for Kafka producer which begins with the validation of the sensor data received as payload.
+* GET - /sensors: This mapping is used to get details on all the sensors.
+* GET - /sensors/{id} : This mapping is used to get the current details of one sensor.
+* PATCH - /sensors : This mapping is used to update the data in a physical/virtual sensor and its respective entry in the sensor database.
 
-## Kafka Producer Layer
-This layer makes use of a Kafka template to set the sensor data received, as a message under the topic "traffic-sensor-topic" if the sensor data is valid (otherwise the error is logged as being invalid in the DB). In timeout is reported while connecting to the Kafka topic or if Kafka services are themselves unreachable then a error is logged accordingly.
+## Kafka Consumer Layer
+The Kafka Consumer Layer implements a Kafka Listener to fetch the live status of the sensors from the Apache Kafka server under the topic: "traffic-sensor-topic". It then updates the state of the respective sensor in the database.
 
 ## Data Access Object Layer
-This layer makes use of Spring JPA or Entity Manager in order to retrieve/remove/alter data in the error logging database.
+This layer makes use of Spring JPA or Entity Manager in order to retrieve/alter a sensor data present in the sensor database.
