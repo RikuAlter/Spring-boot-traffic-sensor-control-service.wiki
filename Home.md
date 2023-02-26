@@ -7,7 +7,7 @@ The [Spring Boot Traffic Control repository](https://github.com/RikuAlter/Spring
 We were provided with a monolithic traffic control system architecture(refer to image below) and our goal is to replace the monolithic system with a distributed micro-service system which will allow real time data monitoring from the traffic pole sensors.
 
 
-<img align="center" src="https://github.com/RikuAlter/Spring-boot-traffic-sensor-control-service/blob/main/wiki-artifacts/img/MonolithicTC.png">
+<img align="centre" src="https://github.com/RikuAlter/Spring-boot-traffic-sensor-control-service/blob/main/wiki-artifacts/img/MonolithicTC.png">
 
 We were proposed a basic structure for our distributed micro-service application to perform the traffic control service.
 Below is schematic overview of the requested spring-based micro-service architecture.
