@@ -1,5 +1,5 @@
 # Purpose
-The Error Reporting Service (referred to as ERS from here on) is responsible to retrieve all the errors logged in the error database for a particular broker and then sends the data to the respective support team(Kafka maintenance team/Sensor maintenance team). ERS implements a Spring scheduler in order to send the emails to both support teams on a 2-minute basis. 
+The Error Reporting Service (referred to as ERS from here on) is responsible to retrieve all the errors logged in the error database for a particular broker and then sends the data to the respective support team(Kafka maintenance team/Sensor maintenance team). ERS implements a Spring scheduler in order to send the emails to both support teams on a 2-minute basis.  
 
 # Schematic Overview
 
