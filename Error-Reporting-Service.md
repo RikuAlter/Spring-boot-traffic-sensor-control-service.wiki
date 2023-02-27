@@ -3,6 +3,10 @@ The Error Reporting Service (referred to as ERS from here on) is responsible to 
 
 # Schematic Overview
 
+<p align="center">
+<img src="https://github.com/RikuAlter/Spring-boot-traffic-sensor-control-service/blob/main/wiki-artifacts/img/Error%20Reporting%20Service.png">
+</p>
+
 # Connection with other services
 ERS has 3 notable connection points with other services:
 1. SMTP connection: This connection is used to send the error data to a particular support team over GMAIL service.
