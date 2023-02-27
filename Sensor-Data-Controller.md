@@ -3,6 +3,7 @@ The Sensor Data Controller (referred to as SDC) is responsible for retrieving me
 
 # Schematic Overview
 
+
 # Connection with other services
 The SDC is at the heart of our distributed Traffic Control Service as it responsible for managing connections with both the Visual UI layer and the sensor database. The SDC has a total of 4 connection points with other services:
 * REST API Connection to Visual UI: SDC exposes a few endpoints to be accessed by any Visual UI layer (or Postman) to view data pertaining to all/single sensor(s) that is stored in the sensor database. It also allows the update of data for any particular sensor.
