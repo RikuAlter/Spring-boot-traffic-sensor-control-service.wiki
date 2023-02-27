@@ -1,5 +1,5 @@
 # Purpose
-The Sensor Data Controller (referred to as SDC) is responsible for retrieving messages from the Kafka topic (traffic-sensor-topic) created in the Apache Kafka broker, via a Kafka Listener and updating the messages into the sensor database. It also provides endpoints to any visual UI layer so that they can request the real-time sensor data stored in the database.
+The Sensor Data Controller (referred to as SDC) is responsible for retrieving messages from the Kafka topic (traffic-sensor-topic) created in the Apache Kafka broker, via a Kafka Listener and updating the messages into the sensor database. It also provides endpoints to any visual UI layer so that they can request the real-time sensor data stored in the database. 
 
 # Schematic Overview
 
