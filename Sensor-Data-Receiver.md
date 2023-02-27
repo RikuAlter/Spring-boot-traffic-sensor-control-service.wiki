@@ -3,6 +3,10 @@ The Sensor Data Receiver(referred to as SDR from here on) in our architecture re
 
 # Schematic Overview
 
+<p align="center">
+<img src="https://github.com/RikuAlter/Spring-boot-traffic-sensor-control-service/blob/main/wiki-artifacts/img/Spring%20Data%20Receiver.png">
+</p>
+
 # Connection with other services
 The SDR service has 3 connection points:
 * REST API Endpoint: This is a API endpoint availed by SDR to receive data from traffic pole sensors. (Note: This uri can also be tapped into using Postman for manually testing the service)
