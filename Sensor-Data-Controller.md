@@ -3,6 +3,10 @@ The Sensor Data Controller (referred to as SDC) is responsible for retrieving me
 
 # Schematic Overview
 
+<p align="center">
+<img src="https://github.com/RikuAlter/Spring-boot-traffic-sensor-control-service/blob/main/wiki-artifacts/img/Spring%20Data%20Controller.png">
+</p>
+
 
 # Connection with other services
 The SDC is at the heart of our distributed Traffic Control Service as it responsible for managing connections with both the Visual UI layer and the sensor database. The SDC has a total of 4 connection points with other services:
