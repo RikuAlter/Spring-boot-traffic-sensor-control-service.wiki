@@ -1,5 +1,5 @@
 # Purpose
-The Sensor Data Receiver(referred to as SDR from here on) in our architecture receives a payload from a physical/virtual traffic pole sensor. This data is then validated by the service and passed over to Apache Kafka under a proper topic in case of successful validation. In case, the data is faulty or if Kafka Services are unreachable, then the data is logged into a error logging database.
+The Sensor Data Receiver(referred to as SDR from here on) in our architecture receives a payload from a physical/virtual traffic pole sensor. This data is then validated by the service and passed over to Apache Kafka under a proper topic in case of successful validation. In case, the data is faulty or if Kafka Services are unreachable, then the data is logged into a error logging database. 
 
 # Schematic Overview
 
